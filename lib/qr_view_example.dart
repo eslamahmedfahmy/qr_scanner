@@ -1,6 +1,5 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 class QRViewExample extends StatefulWidget {
@@ -60,7 +59,7 @@ class _QRViewExampleState extends State<QRViewExample> {
                   Center(
                     child: (result != null)
                         ? Text(
-                        'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
+                        'Barcode Type: ${result!.format.name}   Data: ${result!.code}')
                         : const Padding(
                       padding: EdgeInsets.all(10.0),
                       child: Text(
