@@ -9,7 +9,8 @@ A small Flutter app that scans QR codes and barcodes with the phone camera and s
    When a code is recognised it prints the barcode type and the decoded data, for example
    `Barcode Type: qrCode   Data: https://example.com`.
 
-Scanning is handled by [`qr_code_scanner`](https://pub.dev/packages/qr_code_scanner); the logo is drawn with
+Scanning is handled by [`qr_code_scanner_plus`](https://pub.dev/packages/qr_code_scanner_plus), the
+maintained fork of `qr_code_scanner` with the same API; the logo is drawn with
 [`flutter_svg`](https://pub.dev/packages/flutter_svg). Both the app and the test import Material widgets from
 [`material_ui`](https://pub.dev/packages/material_ui).
 
@@ -42,11 +43,11 @@ iOS needs `NSCameraUsageDescription` in `ios/Runner/Info.plist`. Add it before r
 ## Platforms
 
 Android is the supported target and the one CI builds. **The web target does not compile.**
-`qr_code_scanner` 1.0.1 ships a web implementation that calls `ui.platformViewRegistry`, an API Flutter has
-removed, so `flutter build web` stops with:
+The scanning plugin has no working web implementation: it calls `ui.platformViewRegistry`, an API Flutter has
+removed, so `flutter build web` stops inside the plugin with:
 
 ```
-qr_code_scanner-1.0.1/lib/src/web/flutter_qr_web.dart:84:8: Error: Undefined name 'platformViewRegistry'.
+Error: Undefined name 'platformViewRegistry'
 ```
 
 That is a limit of the plugin, not of this app's code, and the scanner would need a camera on the web
@@ -72,7 +73,7 @@ What was actually run for this revision:
 | Static analysis | `flutter analyze` | No issues found (0 errors, 0 warnings, 0 infos) |
 | Widget test | `flutter test` | 1 test passed |
 | Android build | `flutter build apk --debug` | Run by GitHub Actions on every push and pull request (`.github/workflows/flutter.yml`); no Android SDK was available on the machine where the rest of this work was done |
-| Web build | `flutter build web --release` | Fails in `qr_code_scanner` 1.0.1 as described in [Platforms](#platforms) |
+| Web build | `flutter build web --release` | Fails inside the scanning plugin as described in [Platforms](#platforms) |
 
 The widget test opens the app, checks that the splash screen renders its logo and title, and then tears the
 tree down before the two-second timer fires, because the next screen starts the camera and a widget test has

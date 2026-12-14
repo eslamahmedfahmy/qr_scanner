@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 class QRViewExample extends StatefulWidget {
   const QRViewExample({Key? key}) : super(key: key);
@@ -90,9 +90,4 @@ class _QRViewExampleState extends State<QRViewExample> {
     });
   }
 
-  @override
-  void dispose() {
-    controller?.dispose();
-    super.dispose();
-  }
 }
