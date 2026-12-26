@@ -17,10 +17,14 @@ class _QRViewExampleState extends State<QRViewExample> {
   @override
   void reassemble() {
     super.reassemble();
+    // The controller only exists after the camera view is created, and a
+    // hot reload before that used to crash here.
+    final controller = this.controller;
+    if (controller == null) return;
     if (Platform.isAndroid) {
-      controller!.pauseCamera();
+      controller.pauseCamera();
     } else if (Platform.isIOS) {
-      controller!.resumeCamera();
+      controller.resumeCamera();
     }
   }
 
