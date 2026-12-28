@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qr_scanner/qr_view_example.dart';
 
 class SplashView extends StatefulWidget {
-  const SplashView({Key? key}) : super(key: key);
+  const SplashView({super.key});
 
   @override
   State<SplashView> createState() => _SplashViewState();
@@ -14,11 +14,11 @@ class SplashView extends StatefulWidget {
 class _SplashViewState extends State<SplashView> {
   String logo = "assets/images/splash_logo.svg";
   Timer? _timer;
-  _startDelay() {
+  void _startDelay() {
     _timer = Timer(const Duration(seconds: 2), _goNext);
   }
 
-  _goNext() {
+  void _goNext() {
     Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (_) => const QRViewExample()),
             (route) => false);
